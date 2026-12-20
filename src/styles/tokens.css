@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+
+  /* Ground: blue-black ink for evening study sessions on a laptop */
+  --bg: #0e1217;
+  --bg-2: #12171e;
+  --surface: #181e27;
+  --surface-2: #1f2631;
+  --line: #262e39;
+  --line-2: #364050;
+
+  --text: #e7eaef;
+  --text-2: #b0b8c4;
+  --text-3: #8a94a3;
+
+  /* Metro line colours = content tiers from PLAN.md §4.2 */
+  --tier-a: #3fcf9a; /* core fundamentals */
+  --tier-b: #f0b44c; /* software design */
+  --tier-c: #6ea8fe; /* stack-specific */
+  --tier-d: #c39bf5; /* supporting */
+  --tier: var(--tier-a);
+
+  --on-accent: #052417;
+  --missed: #f2766b;
+  --partial: #f0b44c;
+  --solid: #3fcf9a;
+  --focus: #8ec5ff;
+
+  --code-bg: #0a0d11;
+  --tk-k: #c39bf5;
+  --tk-s: #e6c07b;
+  --tk-n: #f59e7a;
+  --tk-c: #7d8796;
+  --tk-t: #7fc8f8;
+
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --radius: 10px;
+  --radius-lg: 12px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --topbar: 56px;
+}
+
+[data-tier='A'] { --tier: var(--tier-a); }
+[data-tier='B'] { --tier: var(--tier-b); }
+[data-tier='C'] { --tier: var(--tier-c); }
+[data-tier='D'] { --tier: var(--tier-d); }
