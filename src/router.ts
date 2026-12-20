@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-// Hash routes so GitHub Pages never sees a deep path: refresh and shared links always load index.html.
+// Hash routes so the static host never sees a deep path: refresh and shared links always load index.html.
 export type Route =
   | { name: 'home' }
   | { name: 'concept'; slug: string; tab: 'lesson' | 'practice'; q?: string }

@@ -40,21 +40,11 @@ parent: another-question-slug             (optional: makes it a follow-up)
 
 Slugs are permanent. Saved progress is keyed by them, so rename a title freely but never change a slug once it is published. `npm test` fails on unknown intents, choice questions without exactly one correct answer, follow-ups whose parent is missing, links to unknown concepts, duplicate slugs, and loops in prerequisites.
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
 
-The build uses relative asset paths (`base: './'`) and hash URLs (`#/c/big-o`), so it works under any repository name and refreshing a page never returns a 404.
+Import the repository in Vercel. It detects Vite: build command `npm run build`, output directory `dist`. Every push to `main` deploys again.
 
-1. Create a GitHub repository and push this folder to its `main` branch:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Explain It"
-   git branch -M main
-   git remote add origin https://github.com/<you>/<repo>.git
-   git push -u origin main
-   ```
-2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` runs the tests, builds the site and publishes it on every push to `main`. You can also start it by hand from the Actions tab. The site appears at `https://<you>.github.io/<repo>/`.
+The build uses relative asset paths (`base: './'`) and hash URLs (`#/c/big-o`), so refreshing a page never returns a 404 and no rewrite rules are needed.
 
 ## Structure
 
