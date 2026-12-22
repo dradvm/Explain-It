@@ -110,7 +110,7 @@ difficulty: 2
 Ứng dụng chạy tốt ở máy local, nhưng sau khi deploy thì không kết nối được database, và log cho thấy nó dùng connection string trong `appsettings.json` thay vì trong `appsettings.Development.json`. Không ai đặt biến môi trường nào trên server. Chuyện gì đang xảy ra?
 
 ## Answer
-Server chưa đặt `ASPNETCORE_ENVIRONMENT`, nên giá trị mặc định là Production. Ở Production, `appsettings.Development.json` không được nạp; chỉ có `appsettings.json` và `appsettings.Production.json` (nếu có). Ở local, launchSettings.json đặt environment là Development nên mới chạy được. Cách sửa không phải là đặt server production thành Development, vì làm vậy sẽ bật cả các tính năng chỉ dành cho development. Thay vào đó, cung cấp connection string production đúng cách: biến môi trường như `ConnectionStrings__Shop`, kho secret như Azure Key Vault, hoặc `appsettings.Production.json` không chứa secret bị commit.
+Server chưa đặt `ASPNETCORE_ENVIRONMENT`, nên giá trị mặc định là Production. Ở Production, `appsettings.Development.json` không được nạp; chỉ có `appsettings.json` và `appsettings.Production.json` (nếu có). Ở local, launchSettings.json đặt environment là Development nên mới chạy được. Cách sửa không phải là đặt server production thành Development, vì làm vậy sẽ bật cả các tính năng chỉ dành cho development. Thay vào đó, cung cấp connection string production đúng cách: biến môi trường như `ConnectionStrings__Shop` đặt trên nền tảng hosting (ví dụ Render hoặc Railway), kho secret, hoặc `appsettings.Production.json` không chứa secret bị commit.
 
 ## Key points
 - Environment mặc định là Production khi không đặt

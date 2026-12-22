@@ -1,6 +1,6 @@
 ---
 summary: JSX is syntax that compiles to function calls creating React elements. It is JavaScript with markup: expressions go in braces, attributes use camelCase like className, and conditions are written with ternaries and &&.
-related: components-composition, lists-and-keys
+related: components-composition, lists-and-keys, semantic-html, js-closures-this
 ---
 
 # Lesson
@@ -31,7 +31,7 @@ The result is a plain object describing what to render, a **React element**. Rea
 {count > 0 && <Badge>{count}</Badge>}
 ```
 
-Watch out: `{items.length && <List />}` renders **`0`** when the array is empty, because `0` is a value React displays. Use `items.length > 0 &&`.
+Watch out: `{items.length && <List />}` renders `0` when the array is empty, because `0` is a value React displays. Use `items.length > 0 &&`.
 
 Returning `null` from a component renders nothing.
 

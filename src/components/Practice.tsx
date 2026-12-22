@@ -4,7 +4,7 @@ import type { Difficulty, Intent, Question } from '../content/types';
 import { t } from '../i18n';
 import { progress, useProgress, type Rating } from '../progress';
 import { href } from '../router';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 import { Inline, Markdown } from './Markdown';
 
 export const INTENT_LABEL: Record<Intent, string> = {
@@ -18,6 +18,7 @@ export const INTENT_LABEL: Record<Intent, string> = {
 };
 export const LEVEL_LABEL: Record<Difficulty, string> = { 1: t('Foundation'), 2: t('Applied'), 3: t('Reasoning') };
 export const RATING_LABEL: Record<Rating, string> = { missed: t('Missed'), partial: t('Partial'), solid: t('Solid') };
+const RATING_ICON: Record<Rating, IconName> = { missed: 'x', partial: 'minus', solid: 'check' };
 const RATINGS: Rating[] = ['missed', 'partial', 'solid'];
 
 const isTyping = (e: KeyboardEvent) => {
@@ -95,7 +96,9 @@ function PracticeNav({
                 data-rating={r}
                 aria-current={i === pos ? 'step' : undefined}
                 aria-label={t('Question {i}', { i: i + 1 }) + (r ? t(', last rated {r}', { r: RATING_LABEL[r] }) : '')}
-              />
+              >
+                {r ? <Icon name={RATING_ICON[r]} size={16} /> : i + 1}
+              </a>
             </li>
           );
         })}
@@ -204,8 +207,7 @@ function QuestionCard({ question: q, concept, showConcept, isFollowUp, parentHre
               <label key={i} className="choice" data-state={state}>
                 <input type="radio" name={`${ids}-choice`} checked={picked === i} onChange={() => setPicked(i)} />
                 <span className="choice-mark" aria-hidden>
-                  {state === 'correct' && <Icon name="check" size={14} />}
-                  {state === 'wrong' && <Icon name="x" size={14} />}
+                  {state === 'correct' ? <Icon name="check" size={16} /> : state === 'wrong' ? <Icon name="x" size={16} /> : String.fromCharCode(65 + i)}
                 </span>
                 <span className="choice-body">
                   <span className="choice-text">
@@ -240,7 +242,7 @@ function QuestionCard({ question: q, concept, showConcept, isFollowUp, parentHre
 
       {!revealed ? (
         <div className="qactions">
-          <button type="button" className="btn primary" onClick={reveal} disabled={isChoice && picked === null}>
+          <button type="button" className={isChoice || draft.trim() ? 'btn primary' : 'btn'} onClick={reveal} disabled={isChoice && picked === null}>
             <Icon name={isChoice ? 'check' : 'eye'} />
             {isChoice ? t('Check answer') : draft.trim() ? t('Reveal model answer') : t('Skip to the model answer')}
           </button>
@@ -249,7 +251,8 @@ function QuestionCard({ question: q, concept, showConcept, isFollowUp, parentHre
       ) : (
         <div className="reveal" ref={answerRef} tabIndex={-1} aria-label={t('Model answer')}>
           {isChoice && (
-            <p className="verdict" data-correct={rating === 'solid'}>
+            <p className="verdict" data-rating={rating}>
+              <Icon name={rating === 'solid' ? 'check' : 'x'} />
               {rating === 'solid' ? t('Correct.') : t('Not quite.')}
             </p>
           )}
@@ -277,7 +280,7 @@ function QuestionCard({ question: q, concept, showConcept, isFollowUp, parentHre
                         }}
                       />
                       <span className="check-box" aria-hidden>
-                        <Icon name="check" size={12} />
+                        <Icon name="check" size={16} />
                       </span>
                       <span>
                         <Inline text={k} />
@@ -318,6 +321,7 @@ function QuestionCard({ question: q, concept, showConcept, isFollowUp, parentHre
                     aria-pressed={rating === r}
                     onClick={() => rate(r)}
                   >
+                    <Icon name={RATING_ICON[r]} />
                     {RATING_LABEL[r]}
                     <kbd>{i + 1}</kbd>
                   </button>

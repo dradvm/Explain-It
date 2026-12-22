@@ -1,6 +1,6 @@
 ---
 summary: Merge combines branches with a merge commit and keeps history exactly as it happened; rebase replays your commits on top of another branch for a linear history but rewrites commit IDs. Never rebase commits others have already pulled.
-related: unit-vs-integration, explain-your-project
+related: git-daily, pull-requests-scrum
 ---
 
 # Lesson

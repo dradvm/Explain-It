@@ -48,7 +48,7 @@ Một component bọc kiểm tra đăng nhập và chuyển hướng: `if (!user
 
 ### Deploy một SPA
 
-Tải lại trang ở `/products/42` sẽ hỏi **server** đường dẫn đó. Host tĩnh không biết đường dẫn này sẽ trả về 404. Cách sửa: cấu hình fallback về `index.html`, hoặc dùng **hash routing** (`/#/products/42`), thứ GitHub Pages xử lý được mà không cần cấu hình.
+Tải lại trang ở `/products/42` sẽ hỏi **server** đường dẫn đó. Host tĩnh không biết đường dẫn này sẽ trả về 404. Cách sửa: cấu hình fallback về `index.html` (rewrite trong `vercel.json` trên Vercel), hoặc dùng **hash routing** (`/#/products/42`), thứ GitHub Pages xử lý được mà không cần cấu hình.
 
 ### Code splitting
 

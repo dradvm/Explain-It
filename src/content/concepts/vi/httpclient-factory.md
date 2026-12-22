@@ -46,7 +46,7 @@ Các service inject `ShippingClient`, lớp này bọc chi tiết HTTP sau các 
 
 - **Timeout:** mặc định là 100 giây, quá dài cho một request mà người dùng đang chờ.
 - **Retry** chỉ cho lỗi tạm thời (timeout, 5xx, 429) và chỉ với thao tác idempotent, có backoff.
-- **Truyền `CancellationToken`** để request bị bỏ dở dừng lại.
+- **Truyền** `CancellationToken` để request bị bỏ dở dừng lại.
 - **Xử lý lỗi**: sự cố của bên thứ ba nên thành một lỗi rõ ràng hoặc phương án dự phòng, không phải exception không được xử lý.
 - Không bao giờ chặn bằng `.Result`.
 

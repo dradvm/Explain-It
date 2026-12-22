@@ -50,7 +50,7 @@ A wrapper checks auth and redirects: `if (!user) return <Navigate to="/login" re
 
 ### Deploying an SPA
 
-Refreshing `/products/42` asks the **server** for that path. A static host that does not know it returns 404. Fixes: configure a fallback to `index.html`, or use **hash routing** (`/#/products/42`), which GitHub Pages handles without configuration.
+Refreshing `/products/42` asks the **server** for that path. A static host that does not know it returns 404. Fixes: configure a fallback to `index.html` (a rewrite in `vercel.json` on Vercel), or use **hash routing** (`/#/products/42`), which GitHub Pages handles without configuration.
 
 ### Code splitting
 

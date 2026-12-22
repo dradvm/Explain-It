@@ -38,7 +38,7 @@ function OrderList({ customerId }: { customerId: string }) {
 
 Details that matter:
 
-- `fetch` only rejects on network failure; **check `res.ok`**.
+- `fetch` only rejects on network failure; **check** `res.ok`.
 - **Race conditions**: if `customerId` changes quickly, an older response may arrive last and overwrite the newer one. Aborting (or an `ignore` flag) in the cleanup prevents it.
 - Handle **loading, error and empty** states, not just success.
 

@@ -1,7 +1,7 @@
 ---
 summary: SQL injection happens when user input is concatenated into a SQL string, letting an attacker change the query itself. Parameterized queries, which EF Core uses by default, are the fix.
 prerequisites: sql-joins
-related: model-validation, ef-core-basics
+related: model-validation, ef-core-basics, web-security
 ---
 
 # Lesson

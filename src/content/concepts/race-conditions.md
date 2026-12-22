@@ -1,7 +1,7 @@
 ---
 summary: A race condition happens when the result depends on the timing of operations that run at the same time on shared data. Fix it by not sharing, or by making the update atomic.
 prerequisites: async-await
-related: transactions, use-effect
+related: transactions, use-effect, processes-threads
 ---
 
 # Lesson

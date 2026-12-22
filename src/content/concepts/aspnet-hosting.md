@@ -1,6 +1,6 @@
 ---
 summary: Program.cs builds the app in two phases, registering services and then configuring the request pipeline. Kestrel is the built-in web server, often placed behind a reverse proxy, and the environment decides which settings load.
-related: middleware-pipeline, configuration-options, service-lifetimes
+related: middleware-pipeline, configuration-options, service-lifetimes, deploy-fullstack
 ---
 
 # Lesson
@@ -111,7 +111,7 @@ difficulty: 2
 An app works locally, but after deployment it cannot connect to the database, and the logs show it is using the connection string from `appsettings.json` rather than the one in `appsettings.Development.json`. Nobody set any environment variables on the server. What is going on?
 
 ## Answer
-`ASPNETCORE_ENVIRONMENT` was not set on the server, so it defaults to Production. In Production, `appsettings.Development.json` is not loaded; only `appsettings.json` and any `appsettings.Production.json` apply. Locally, launchSettings.json sets the environment to Development, which is why it worked there. The fix is not to set Production servers to Development, which would also enable development-only features. Instead, provide the production connection string the proper way: an environment variable such as `ConnectionStrings__Shop`, a secrets store like Azure Key Vault, or `appsettings.Production.json` without committed secrets.
+`ASPNETCORE_ENVIRONMENT` was not set on the server, so it defaults to Production. In Production, `appsettings.Development.json` is not loaded; only `appsettings.json` and any `appsettings.Production.json` apply. Locally, launchSettings.json sets the environment to Development, which is why it worked there. The fix is not to set Production servers to Development, which would also enable development-only features. Instead, provide the production connection string the proper way: an environment variable such as `ConnectionStrings__Shop` set in the hosting platform (Render or Railway, for example), a secret store, or `appsettings.Production.json` without committed secrets.
 
 ## Key points
 - Environment defaults to Production when unset

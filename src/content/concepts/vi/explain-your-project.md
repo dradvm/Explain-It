@@ -10,7 +10,7 @@ summary: Hầu như buổi phỏng vấn fresher nào cũng yêu cầu bạn tr�
 
 1. **Vấn đề (1–2 câu):** nó làm gì và cho ai. "Một web app cho câu lạc bộ ở trường để quản lý đăng ký sự kiện; trước đây chúng tôi dùng bảng tính và tin nhắn."
 2. **Vai trò của bạn:** làm một mình, hay phần nào trong team. Hãy chính xác và trung thực: "Tôi làm API ASP.NET Core và database; một bạn khác làm frontend React."
-3. **Kiến trúc và lựa chọn công nghệ:** các phần chính và *vì sao*. "Frontend React, ASP.NET Core Web API, SQL Server với EF Core, xác thực JWT, deploy trên Azure App Service."
+3. **Kiến trúc và lựa chọn công nghệ:** các phần chính và *vì sao*. "Frontend React, ASP.NET Core Web API, PostgreSQL với EF Core, xác thực JWT; frontend deploy trên Vercel, API trên Render."
 4. **Một vấn đề khó:** chuyện gì đã sai, bạn điều tra thế nào, bạn đã làm gì. "Hai người dùng có thể cùng lúc đăng ký suất cuối cùng; tôi phát hiện khi test và sửa bằng ràng buộc unique và một lệnh update nguyên tử."
 5. **Kết quả:** điều gì đó cụ thể, như số người dùng, mức tăng tốc đo được, điểm số, hay một tính năng bạn tự hào.
 6. **Điều bạn sẽ cải thiện:** cho thấy khả năng tự nhìn lại. "Tôi sẽ thêm integration test; tôi test thủ công và bỏ sót một lỗi ở luồng huỷ."
@@ -21,7 +21,7 @@ Hãy nhắm tới khoảng **hai phút**, rồi để họ đào sâu.
 
 Người phỏng vấn sẽ khai thác bất cứ điều gì bạn nhắc tới:
 
-- "Sao lại chọn SQL Server thay vì MongoDB?"
+- "Sao lại chọn PostgreSQL thay vì MongoDB?"
 - "Xác thực của bạn hoạt động thế nào, từng bước một?"
 - "Điều gì xảy ra nếu hai người dùng cùng làm X một lúc?"
 - "Hệ thống sẽ xử lý thế nào nếu người dùng tăng gấp mười?"

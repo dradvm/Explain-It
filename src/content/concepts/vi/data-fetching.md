@@ -36,7 +36,7 @@ function OrderList({ customerId }: { customerId: string }) {
 
 Những chi tiết quan trọng:
 
-- `fetch` chỉ reject khi lỗi mạng; **hãy kiểm tra `res.ok`**.
+- `fetch` chỉ reject khi lỗi mạng; **hãy kiểm tra** `res.ok`.
 - **Race condition**: nếu `customerId` thay đổi nhanh, một response cũ có thể đến sau cùng và ghi đè response mới. Huỷ request (hoặc dùng cờ `ignore`) trong cleanup sẽ ngăn điều đó.
 - Xử lý các trạng thái **đang tải, lỗi và rỗng**, không chỉ thành công.
 

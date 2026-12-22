@@ -1,7 +1,7 @@
 ---
 summary: A stack trace lists the chain of method calls that led to an exception. Reading it top to bottom tells you what failed, where, and how the code got there.
 prerequisites: exceptions
-related: recursion
+related: recursion, systematic-debugging
 ---
 
 # Lesson

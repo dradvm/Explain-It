@@ -1,7 +1,7 @@
 ---
 summary: Interviewers judge how you think, not just the final code. A repeatable approach, clarify, give examples, brute force first, then improve and test, keeps you calm and shows your reasoning.
 prerequisites: big-o, hash-maps
-related: unknown-problems, recursion
+related: unknown-problems, recursion, two-pointers
 ---
 
 # Lesson

@@ -41,7 +41,7 @@ builder.Services.AddHostedService<ExpiredCartCleaner>();
 ### Key rules
 
 - **Hosted services are singletons.** Never inject `DbContext` or other scoped services directly; inject `IServiceScopeFactory` and create a scope per unit of work.
-- **Respect `stoppingToken`.** When the app shuts down, the token is cancelled; pass it to every async call so shutdown is quick and clean.
+- **Respect** `stoppingToken`. When the app shuts down, the token is cancelled; pass it to every async call so shutdown is quick and clean.
 - **Catch exceptions.** An unhandled exception in `ExecuteAsync` stops the service and, by default since .NET 6, **stops the whole host**.
 - Don't block startup: long work belongs in the loop, not before the first `await`.
 

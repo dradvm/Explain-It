@@ -1,7 +1,7 @@
 ---
 summary: After login, the server must recognise the user on every later request. Session cookies keep the state on the server; tokens such as JWTs carry signed claims the server can verify without a lookup. Each has different storage and security trade-offs.
 prerequisites: http-request-lifecycle
-related: authn-vs-authz, cors
+related: authn-vs-authz, cors, web-security
 ---
 
 # Lesson

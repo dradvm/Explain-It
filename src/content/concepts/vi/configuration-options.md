@@ -65,7 +65,7 @@ Có kiểu, có validation, dễ test (`Options.Create(new EmailOptions { ... })
 ### Secret
 
 - Development: `dotnet user-secrets set "Email:ApiKey" "..."`, lưu ngoài thư mục project.
-- Production: biến môi trường hoặc kho secret (Azure Key Vault, AWS Secrets Manager), không bao giờ là file được commit.
+- Production: biến môi trường đặt trên nền tảng hosting (Render, Railway), hoặc kho secret như Azure Key Vault hay AWS Secrets Manager ở hệ thống lớn hơn, không bao giờ là file được commit.
 - Nếu lỡ commit một secret, hãy **đổi (rotate) nó**; xoá khỏi commit mới nhất không xoá được nó khỏi lịch sử.
 
 # Common mistakes
@@ -89,7 +89,7 @@ difficulty: 2
 `appsettings.json` đặt `"Email:SmtpHost": "localhost"`. Trong container production, ứng dụng phải dùng `smtp.sendgrid.net`, và API key không được nằm trong repository. Bạn cấu hình thế nào?
 
 ## Answer
-Tôi để giá trị mặc định không bí mật trong `appsettings.json`, hoặc đặt host production trong `appsettings.Production.json`, và ghi đè trong container bằng biến môi trường `Email__SmtpHost=smtp.sendgrid.net`; biến môi trường có độ ưu tiên cao hơn file JSON, và hai dấu gạch dưới tương ứng với dấu phân cách `:`. API key lấy từ biến môi trường như `Email__ApiKey` do nền tảng hosting inject từ kho secret như Key Vault, không bao giờ từ file được commit; ở local tôi dùng `dotnet user-secrets`. Ứng dụng đọc tất cả qua class `EmailOptions` được bind bằng options pattern và có validation, kèm `ValidateOnStart` để thiếu key thì báo lỗi ngay khi khởi động.
+Tôi để giá trị mặc định không bí mật trong `appsettings.json`, hoặc đặt host production trong `appsettings.Production.json`, và ghi đè trong container bằng biến môi trường `Email__SmtpHost=smtp.sendgrid.net`; biến môi trường có độ ưu tiên cao hơn file JSON, và hai dấu gạch dưới tương ứng với dấu phân cách `:`. API key lấy từ biến môi trường như `Email__ApiKey` được đặt làm secret trên nền tảng hosting như Render hoặc Railway, không bao giờ từ file được commit; ở local tôi dùng `dotnet user-secrets`. Ứng dụng đọc tất cả qua class `EmailOptions` được bind bằng options pattern và có validation, kèm `ValidateOnStart` để thiếu key thì báo lỗi ngay khi khởi động.
 
 ## Key points
 - Nguồn sau ghi đè nguồn trước; biến môi trường thắng JSON

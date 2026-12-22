@@ -1,6 +1,6 @@
 ---
 summary: Almost every fresher interview asks you to walk through a project. A strong answer covers the problem, your role, the architecture, one hard problem you solved, and what you would do differently, in about two minutes, and survives follow-up questions.
-related: layered-architecture, approach-a-problem, unknown-problems
+related: deploy-fullstack, layered-architecture, approach-a-problem, unknown-problems, introduce-yourself, behavioral-questions
 ---
 
 # Lesson
@@ -11,7 +11,7 @@ related: layered-architecture, approach-a-problem, unknown-problems
 
 1. **The problem (1–2 sentences):** what it does and for whom. "A web app for our university club to manage event registrations; before, we used spreadsheets and messages."
 2. **Your role:** solo, or which part in a team. Be precise and honest: "I built the ASP.NET Core API and the database; a teammate built the React front end."
-3. **Architecture and tech choices:** the main pieces and *why*. "React front end, ASP.NET Core Web API, SQL Server with EF Core, JWT authentication, deployed on Azure App Service."
+3. **Architecture and tech choices:** the main pieces and *why*. "React front end, ASP.NET Core Web API, PostgreSQL with EF Core, JWT authentication; the front end is on Vercel and the API on Render."
 4. **One hard problem:** what went wrong, how you investigated, what you did. "Two users could register for the last spot at once; I found it while testing and fixed it with a unique constraint and an atomic update."
 5. **Results:** something concrete, such as users, a measured speed-up, a grade, or a feature you're proud of.
 6. **What you'd improve:** shows reflection. "I'd add integration tests; I tested manually and missed a bug in the cancel flow."
@@ -22,7 +22,7 @@ Aim for about **two minutes**, then let them dig in.
 
 Interviewers will probe anything you mention:
 
-- "Why SQL Server instead of MongoDB?"
+- "Why PostgreSQL instead of MongoDB?"
 - "How does your authentication work, step by step?"
 - "What happens if two users do X at the same time?"
 - "How would this handle ten times the users?"

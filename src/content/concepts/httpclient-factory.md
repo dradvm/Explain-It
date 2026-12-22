@@ -48,7 +48,7 @@ Services inject `ShippingClient`, which wraps the HTTP details behind meaningful
 
 - **Timeouts:** the default is 100 seconds, far too long for a request a user is waiting on.
 - **Retries** only for transient failures (timeouts, 5xx, 429) and only for idempotent operations, with backoff.
-- **Pass `CancellationToken`** so abandoned requests stop.
+- **Pass** `CancellationToken` so abandoned requests stop.
 - **Handle failures**: a third-party outage should become a clear error or a fallback, not an unhandled exception.
 - Never block with `.Result`.
 

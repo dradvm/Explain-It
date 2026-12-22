@@ -1,7 +1,7 @@
 ---
 summary: EF Core maps relationships through navigation properties and foreign keys, configured by convention or the Fluent API. Migrations turn model changes into versioned schema changes that must be reviewed and applied carefully, especially in production.
 prerequisites: ef-core-basics, data-modeling
-related: indexes, normalization
+related: indexes, normalization, deploying-migrations
 ---
 
 # Lesson

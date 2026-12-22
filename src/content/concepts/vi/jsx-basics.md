@@ -30,7 +30,7 @@ Kết quả là một object thường mô tả thứ cần render, gọi là **
 {count > 0 && <Badge>{count}</Badge>}
 ```
 
-Cẩn thận: `{items.length && <List />}` sẽ render **`0`** khi mảng rỗng, vì `0` là giá trị React hiển thị. Hãy dùng `items.length > 0 &&`.
+Cẩn thận: `{items.length && <List />}` sẽ render `0` khi mảng rỗng, vì `0` là giá trị React hiển thị. Hãy dùng `items.length > 0 &&`.
 
 Component trả về `null` thì không render gì.
 

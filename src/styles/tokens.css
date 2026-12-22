@@ -1,45 +1,47 @@
 :root {
-  color-scheme: dark;
+  /* Follows the operating system: daylight map by default, evening map in dark mode. */
+  color-scheme: light dark;
 
-  /* Ground: blue-black ink for evening study sessions on a laptop */
-  --bg: #0e1217;
-  --bg-2: #12171e;
-  --surface: #181e27;
-  --surface-2: #1f2631;
-  --line: #262e39;
-  --line-2: #364050;
+  --bg: light-dark(#edf3f0, #14201b);
+  --bg-2: light-dark(#f8fbf9, #192620);
+  --surface: light-dark(#ffffff, #1f2e27);
+  --surface-2: light-dark(#e3ece7, #2a3b33);
+  --line: light-dark(#d7e2dc, #2e4038);
+  --line-2: light-dark(#b8c8c0, #4a6056);
+  --control: light-dark(#7b8e85, #7b9187); /* borders of things you fill in: 3:1 on surface */
 
-  --text: #e7eaef;
-  --text-2: #b0b8c4;
-  --text-3: #8a94a3;
+  --text: light-dark(#14231d, #eaf3ee);
+  --text-2: light-dark(#3c5047, #bdcdc5);
+  --text-3: light-dark(#54675e, #9bada4);
 
   /* Metro line colours = content tiers from PLAN.md §4.2 */
-  --tier-a: #3fcf9a; /* core fundamentals */
-  --tier-b: #f0b44c; /* software design */
-  --tier-c: #6ea8fe; /* stack-specific */
-  --tier-d: #c39bf5; /* supporting */
+  --tier-a: light-dark(#08734f, #48d3a0); /* core fundamentals */
+  --tier-b: light-dark(#ad4e08, #f3b755); /* software design */
+  --tier-c: light-dark(#235dc4, #82b4ff); /* stack-specific */
+  --tier-d: light-dark(#7541bd, #caa8f7); /* supporting */
   --tier: var(--tier-a);
 
-  --on-accent: #052417;
-  --missed: #f2766b;
-  --partial: #f0b44c;
-  --solid: #3fcf9a;
-  --focus: #8ec5ff;
+  --on-accent: light-dark(#ffffff, #052417);
+  --missed: light-dark(#b8322a, #f98b80);
+  --partial: light-dark(#875700, #f3b755);
+  --solid: light-dark(#08734f, #48d3a0);
+  --focus: light-dark(#235dc4, #9ccbff);
 
-  --code-bg: #0a0d11;
-  --tk-k: #c39bf5;
-  --tk-s: #e6c07b;
-  --tk-n: #f59e7a;
-  --tk-c: #7d8796;
-  --tk-t: #7fc8f8;
+  --code-bg: light-dark(#f4f8f6, #0f1814);
+  --tk-k: light-dark(#7541bd, #caa8f7);
+  --tk-s: light-dark(#8a4b00, #e9c988);
+  --tk-n: light-dark(#a83c1c, #f7a588);
+  --tk-c: light-dark(#5a6b63, #92a39b);
+  --tk-t: light-dark(#0f629c, #8bcdf8);
 
-  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, sans-serif;
+  --font-ui: 'Be Vietnam Pro', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  --radius: 10px;
-  --radius-lg: 12px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 1px 2px light-dark(rgb(20 50 38 / 0.06), rgb(0 0 0 / 0.2)), 0 6px 20px light-dark(rgb(20 50 38 / 0.05), rgb(0 0 0 / 0.14));
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --topbar: 56px;
+  --topbar: 64px;
 }
 
 [data-tier='A'] { --tier: var(--tier-a); }

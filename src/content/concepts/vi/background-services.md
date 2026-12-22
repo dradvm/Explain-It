@@ -39,7 +39,7 @@ builder.Services.AddHostedService<ExpiredCartCleaner>();
 ### Quy tắc quan trọng
 
 - **Hosted service là singleton.** Không bao giờ inject `DbContext` hay service scoped trực tiếp; hãy inject `IServiceScopeFactory` và tạo scope cho mỗi đơn vị công việc.
-- **Tôn trọng `stoppingToken`.** Khi ứng dụng tắt, token bị huỷ; truyền nó vào mọi lời gọi async để việc tắt diễn ra nhanh và sạch.
+- **Tôn trọng** `stoppingToken`. Khi ứng dụng tắt, token bị huỷ; truyền nó vào mọi lời gọi async để việc tắt diễn ra nhanh và sạch.
 - **Bắt exception.** Một exception không được xử lý trong `ExecuteAsync` sẽ dừng service và, mặc định từ .NET 6, **dừng toàn bộ host**.
 - Đừng chặn quá trình khởi động: việc dài phải nằm trong vòng lặp, không đặt trước `await` đầu tiên.
 

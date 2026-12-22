@@ -63,8 +63,9 @@ export function ConceptView({ slug, tab, q }: { slug: string; tab: 'lesson' | 'p
         {tab === 'lesson' && <p className="lead">{content.summary}</p>}
         {entry.fallback && <p className="fallback-note">{t('This lesson is not translated yet, so it is shown in English.')}</p>}
         <div className="concept-meta">
-          <span>{t('~{n} min', { n: readingMinutes(content) })}</span>
+          <span><Icon name="clock" size={16} /> {t('~{n} min', { n: readingMinutes(content) })}</span>
           <span>
+            <Icon name="target" size={16} />
             {t('{n} questions', { n: sequence.length })}
             {content.questions.length > sequence.length &&
               (content.questions.length - sequence.length > 1

@@ -1,7 +1,7 @@
 ---
 summary: A unit test checks one piece of logic in isolation, fast. An integration test checks that real pieces work together. You need both, in different amounts.
 prerequisites: dependency-injection
-related: exceptions
+related: exceptions, unit-test-design
 ---
 
 # Lesson

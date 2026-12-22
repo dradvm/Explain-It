@@ -34,10 +34,10 @@ export default function App() {
       </a>
       <header className="topbar">
         <a className="brand" href={href.home()}>
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden>
             <path d="M9 6v20M9 16h8a6 6 0 0 1 6 6v4" fill="none" stroke="var(--tier-a)" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="9" cy="9" r="3.5" fill="var(--bg)" stroke="var(--tier-a)" strokeWidth="2.5" />
-            <circle cx="23" cy="24" r="3.5" fill="var(--bg)" stroke="var(--tier-b)" strokeWidth="2.5" />
+            <circle cx="9" cy="9" r="3.5" fill="var(--surface)" stroke="var(--tier-a)" strokeWidth="2.5" />
+            <circle cx="23" cy="24" r="3.5" fill="var(--surface)" stroke="var(--tier-b)" strokeWidth="2.5" />
           </svg>
           <span>Explain It</span>
         </a>
@@ -50,7 +50,7 @@ export default function App() {
             ))}
           </div>
           <span className="topbar-progress" title={t('Concepts marked done')}>
-            <span className="tp-bar" aria-hidden>
+            <span className="bar" aria-hidden>
               <span style={{ width: `${(done / writtenConcepts.length) * 100}%` }} />
             </span>
             <span>

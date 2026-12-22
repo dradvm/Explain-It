@@ -1,7 +1,7 @@
 ---
 summary: ASP.NET Core merges configuration from appsettings files, user secrets, environment variables and more, with later sources winning. The options pattern binds sections to typed classes you inject, and secrets never go in source control.
 prerequisites: aspnet-hosting
-related: service-lifetimes, dependency-injection
+related: service-lifetimes, dependency-injection, environments-secrets
 ---
 
 # Lesson
@@ -67,7 +67,7 @@ Typed, validated, testable (`Options.Create(new EmailOptions { ... })` in a unit
 ### Secrets
 
 - Development: `dotnet user-secrets set "Email:ApiKey" "..."`, stored outside the project folder.
-- Production: environment variables or a secret store (Azure Key Vault, AWS Secrets Manager), never committed files.
+- Production: environment variables set in the hosting platform (Render, Railway), or a secret store such as Azure Key Vault or AWS Secrets Manager in larger systems, never committed files.
 - If a secret is ever committed, **rotate it**; deleting it from the latest commit does not remove it from history.
 
 # Common mistakes
@@ -91,7 +91,7 @@ difficulty: 2
 `appsettings.json` sets `"Email:SmtpHost": "localhost"`. In the production container, the app must use `smtp.sendgrid.net`, and the API key must not be in the repository. How do you configure this?
 
 ## Answer
-I would leave the non-secret default in `appsettings.json`, or put the production host in `appsettings.Production.json`, and override it in the container with the environment variable `Email__SmtpHost=smtp.sendgrid.net`; environment variables have higher precedence than JSON files, and the double underscore maps to the `:` separator. The API key would come from an environment variable such as `Email__ApiKey` injected by the hosting platform from a secret store like Key Vault, never from a committed file; locally I would use `dotnet user-secrets`. The app reads it all through a validated `EmailOptions` class bound with the options pattern, with `ValidateOnStart` so a missing key fails at startup.
+I would leave the non-secret default in `appsettings.json`, or put the production host in `appsettings.Production.json`, and override it in the container with the environment variable `Email__SmtpHost=smtp.sendgrid.net`; environment variables have higher precedence than JSON files, and the double underscore maps to the `:` separator. The API key would come from an environment variable such as `Email__ApiKey` set as a secret in the hosting platform, such as Render or Railway, never from a committed file; locally I would use `dotnet user-secrets`. The app reads it all through a validated `EmailOptions` class bound with the options pattern, with `ValidateOnStart` so a missing key fails at startup.
 
 ## Key points
 - Later sources override earlier ones; environment variables beat JSON

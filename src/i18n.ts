@@ -44,6 +44,7 @@ export const vi: Record<string, string> = {
     'Lộ trình những gì phỏng vấn kỹ sư phần mềm fresher thực sự kiểm tra: nền tảng và thiết kế trước, với C#, ASP.NET Core và React làm bối cảnh. Đọc một bài học ngắn, trả lời bằng lời của bạn, rồi so với câu trả lời mẫu. Không cần tài khoản; tiến độ được lưu ngay trên trình duyệt này.',
   'Start with {title}': 'Bắt đầu với {title}',
   'Continue with {title}': 'Tiếp tục với {title}',
+  'Open the lesson': 'Mở bài học',
   'Every written concept is done. Keep reviewing.': 'Bạn đã hoàn thành mọi khái niệm. Hãy tiếp tục ôn tập.',
   'Review {n} question': 'Ôn {n} câu hỏi',
   'Review {n} questions': 'Ôn {n} câu hỏi',
@@ -59,7 +60,6 @@ export const vi: Record<string, string> = {
   'Tick the key points you covered and rate it Missed, Partial or Solid. Anything short of Solid comes back in Review.':
     'Đánh dấu các ý chính bạn đã nêu và tự chấm Chưa được, Một phần hoặc Vững. Câu nào chưa Vững sẽ quay lại trong phần Ôn tập.',
   'Where you stand': 'Tiến độ của bạn',
-  Domain: 'Lĩnh vực',
   'Concepts done': 'Khái niệm đã xong',
   'Questions answered': 'Câu đã trả lời',
   'Rated solid': 'Đã chấm Vững',

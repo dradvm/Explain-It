@@ -48,6 +48,7 @@ export const domains: Domain[] = [
         title: 'Async and concurrency',
         vi: 'Bất đồng bộ và đồng thời',
         concepts: [
+          { slug: 'processes-threads', title: 'Processes, threads and deadlocks', vi: 'Process, thread và deadlock' },
           { slug: 'async-await', title: 'async/await and what "asynchronous" means', vi: 'async/await và "bất đồng bộ" nghĩa là gì' },
           { slug: 'race-conditions', title: 'Race conditions', vi: 'Race condition' },
         ],
@@ -149,6 +150,16 @@ export const domains: Domain[] = [
         vi: 'Giải quyết vấn đề',
         concepts: [{ slug: 'approach-a-problem', title: 'Approaching a coding problem', vi: 'Cách tiếp cận một bài coding' }],
       },
+      {
+        slug: 'techniques',
+        title: 'Common techniques',
+        vi: 'Kỹ thuật thường gặp',
+        concepts: [
+          { slug: 'two-pointers', title: 'Two pointers and sliding window', vi: 'Hai con trỏ và sliding window' },
+          { slug: 'graph-traversal', title: 'Graphs: BFS and DFS', vi: 'Đồ thị: BFS và DFS' },
+          { slug: 'dynamic-programming', title: 'Introduction to dynamic programming', vi: 'Nhập môn quy hoạch động' },
+        ],
+      },
     ],
   },
   {
@@ -181,9 +192,11 @@ export const domains: Domain[] = [
         vi: 'Ngôn ngữ C#',
         concepts: [
           { slug: 'generics', title: 'Generics', vi: 'Generics' },
+          { slug: 'csharp-collections', title: 'Choosing a collection', vi: 'Chọn collection phù hợp' },
           { slug: 'delegates-lambdas', title: 'Delegates, lambdas and events', vi: 'Delegate, lambda và event' },
           { slug: 'equality', title: '== vs Equals', vi: '== và Equals' },
           { slug: 'nullable-references', title: 'Nullable reference types', vi: 'Nullable reference types' },
+          { slug: 'records-pattern-matching', title: 'Records and pattern matching', vi: 'Record và pattern matching' },
         ],
       },
     ],
@@ -279,6 +292,7 @@ export const domains: Domain[] = [
         concepts: [
           { slug: 'sql-joins', title: 'Joins', vi: 'Join' },
           { slug: 'group-by-having', title: 'GROUP BY, WHERE and HAVING', vi: 'GROUP BY, WHERE và HAVING' },
+          { slug: 'subqueries-window-functions', title: 'Subqueries, CTEs and window functions', vi: 'Subquery, CTE và window function' },
         ],
       },
       {
@@ -289,6 +303,14 @@ export const domains: Domain[] = [
           { slug: 'indexes', title: 'Indexes', vi: 'Index' },
           { slug: 'transactions', title: 'Transactions', vi: 'Transaction' },
           { slug: 'normalization', title: 'Normalization', vi: 'Chuẩn hoá dữ liệu' },
+        ],
+      },
+      {
+        slug: 'choosing-database',
+        title: 'Choosing a database',
+        vi: 'Chọn database',
+        concepts: [
+          { slug: 'sql-vs-nosql', title: 'SQL vs NoSQL', vi: 'SQL và NoSQL' },
         ],
       },
       {
@@ -361,7 +383,14 @@ export const domains: Domain[] = [
           { slug: 'authn-vs-authz', title: 'Authentication vs authorization', vi: 'Xác thực và phân quyền' },
           { slug: 'jwt-authentication', title: 'Implementing JWT authentication', vi: 'Triển khai xác thực bằng JWT' },
           { slug: 'identity-passwords', title: 'ASP.NET Core Identity and storing passwords', vi: 'ASP.NET Core Identity và lưu mật khẩu' },
+          { slug: 'web-security', title: 'Common web attacks: XSS, CSRF and IDOR', vi: 'Tấn công web thường gặp: XSS, CSRF và IDOR' },
         ],
+      },
+      {
+        slug: 'realtime',
+        title: 'Real-time updates',
+        vi: 'Cập nhật thời gian thực',
+        concepts: [{ slug: 'realtime-signalr', title: 'WebSockets and SignalR', vi: 'WebSocket và SignalR' }],
       },
       {
         slug: 'quality',
@@ -370,6 +399,36 @@ export const domains: Domain[] = [
         concepts: [
           { slug: 'caching', title: 'Caching', vi: 'Caching' },
           { slug: 'api-integration-tests', title: 'Integration testing an API', vi: 'Integration test cho API' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'javascript',
+    title: 'JavaScript, HTML and CSS',
+    vi: 'JavaScript, HTML và CSS',
+    short: 'JavaScript',
+    shortVi: 'JavaScript',
+    tier: 'C',
+    topics: [
+      {
+        slug: 'js-language',
+        title: 'The JavaScript language',
+        vi: 'Ngôn ngữ JavaScript',
+        concepts: [
+          { slug: 'js-scope', title: 'var, let, const and hoisting', vi: 'var, let, const và hoisting' },
+          { slug: 'js-closures-this', title: 'Closures and this', vi: 'Closure và this' },
+          { slug: 'js-event-loop', title: 'The event loop and promises', vi: 'Event loop và promise' },
+          { slug: 'js-equality-prototypes', title: 'Equality, truthiness and prototypes', vi: 'So sánh, truthy và prototype' },
+        ],
+      },
+      {
+        slug: 'html-css',
+        title: 'HTML and CSS',
+        vi: 'HTML và CSS',
+        concepts: [
+          { slug: 'semantic-html', title: 'Semantic HTML and accessibility', vi: 'Semantic HTML và accessibility' },
+          { slug: 'css-layout', title: 'CSS layout: box model, flexbox and grid', vi: 'Bố cục CSS: box model, flexbox và grid' },
         ],
       },
     ],
@@ -460,19 +519,51 @@ export const domains: Domain[] = [
         slug: 'testing',
         title: 'Testing',
         vi: 'Kiểm thử',
-        concepts: [{ slug: 'unit-vs-integration', title: 'Unit vs integration tests', vi: 'Unit test và integration test' }],
+        concepts: [
+          { slug: 'unit-vs-integration', title: 'Unit vs integration tests', vi: 'Unit test và integration test' },
+          { slug: 'unit-test-design', title: 'Good unit tests and mocking', vi: 'Unit test tốt và cách dùng mock' },
+        ],
+      },
+      {
+        slug: 'finding-bugs',
+        title: 'Finding bugs',
+        vi: 'Tìm bug',
+        concepts: [{ slug: 'systematic-debugging', title: 'Systematic debugging', vi: 'Debug có hệ thống' }],
       },
       {
         slug: 'git',
-        title: 'Git',
-        vi: 'Git',
-        concepts: [{ slug: 'merge-vs-rebase', title: 'Merge vs rebase', vi: 'Merge và rebase' }],
+        title: 'Git and teamwork',
+        vi: 'Git và làm việc nhóm',
+        concepts: [
+          { slug: 'git-daily', title: 'Everyday Git: conflicts and undoing', vi: 'Git hằng ngày: conflict và hoàn tác' },
+          { slug: 'merge-vs-rebase', title: 'Merge vs rebase', vi: 'Merge và rebase' },
+          { slug: 'pull-requests-scrum', title: 'Pull requests, code review and Scrum', vi: 'Pull request, code review và Scrum' },
+        ],
+      },
+      {
+        slug: 'delivery',
+        title: 'Deployment and CI/CD',
+        vi: 'Deploy và CI/CD',
+        concepts: [
+          { slug: 'ci-cd-basics', title: 'What CI/CD means', vi: 'CI/CD là gì' },
+          { slug: 'github-actions', title: 'Building a pipeline with GitHub Actions', vi: 'Dựng pipeline với GitHub Actions' },
+          { slug: 'docker-basics', title: 'Docker images and containers', vi: 'Docker image và container' },
+          { slug: 'deploy-fullstack', title: 'Deploying with Vercel, Render and Railway', vi: 'Deploy với Vercel, Render và Railway' },
+          { slug: 'environments-secrets', title: 'Environments, variables and secrets', vi: 'Môi trường, biến và secret' },
+          { slug: 'deploying-migrations', title: 'Database migrations during a deploy', vi: 'Migration database khi deploy' },
+          { slug: 'release-rollback', title: 'Releases, health checks and rollback', vi: 'Release, health check và rollback' },
+        ],
       },
       {
         slug: 'interviewing',
         title: 'In the interview',
         vi: 'Trong buổi phỏng vấn',
-        concepts: [{ slug: 'explain-your-project', title: 'Explaining your own project', vi: 'Trình bày project của bạn' }],
+        concepts: [
+          { slug: 'introduce-yourself', title: 'Introducing yourself and asking questions', vi: 'Giới thiệu bản thân và đặt câu hỏi' },
+          { slug: 'explain-your-project', title: 'Explaining your own project', vi: 'Trình bày project của bạn' },
+          { slug: 'behavioral-questions', title: 'Behavioural questions with STAR', vi: 'Câu hỏi hành vi theo STAR' },
+          { slug: 'ai-coding', title: 'Coding with AI responsibly', vi: 'Dùng AI khi code có trách nhiệm' },
+        ],
       },
     ],
   },
@@ -483,7 +574,7 @@ export const stages: Stage[] = [
   { title: 'Core programming', domains: ['fundamentals', 'oop'] },
   { title: 'Problem solving and the language', domains: ['dsa', 'csharp'], parallel: true },
   { title: 'Designing software', domains: ['design'] },
-  { title: 'The web and data', domains: ['web', 'sql'], parallel: true },
+  { title: 'The web and data', domains: ['web', 'sql', 'javascript'], parallel: true },
   { title: 'Frameworks', domains: ['aspnet', 'react'], parallel: true },
   { title: 'Alongside everything', domains: ['practices'] },
 ];

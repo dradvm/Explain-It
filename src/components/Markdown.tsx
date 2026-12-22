@@ -71,7 +71,7 @@ export function Inline({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
-const LANG_LABEL: Record<string, string> = { csharp: 'C#', tsx: 'TSX', ts: 'TypeScript', sql: 'SQL', text: '' };
+const LANG_LABEL: Record<string, string> = { csharp: 'C#', tsx: 'TSX', ts: 'TypeScript', js: 'JavaScript', html: 'HTML', css: 'CSS', sql: 'SQL', text: '' };
 
 export function CodeBlock({ code, lang }: { code: string; lang: string }) {
   const label = LANG_LABEL[lang] ?? lang;

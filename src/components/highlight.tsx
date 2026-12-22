@@ -5,12 +5,12 @@ import type { ReactNode } from 'react';
 
 const KEYWORDS: Record<string, string[]> = {
   csharp: `abstract as async await base bool break case catch class const continue decimal default delegate do double else enum event false finally for foreach get if in init int interface internal is long namespace new null object out override params private protected public readonly record ref return sealed set static string struct switch this throw true try typeof using var virtual void when where while yield`.split(' '),
-  tsx: `as async await break case catch const continue default else export false finally for from function if import in interface let new null return switch this throw true try type typeof undefined while`.split(' '),
+  tsx: `as async await break case catch class const continue default else export extends false finally for from function if import in interface let new null return switch this throw true try type typeof undefined var while`.split(' '),
   sql: `select from where join inner left right full outer on and or not null is as group by order having count sum insert into values update set delete create table index primary key foreign references distinct limit top`.split(' '),
 };
-KEYWORDS.ts = KEYWORDS.tsx;
+KEYWORDS.ts = KEYWORDS.js = KEYWORDS.tsx;
 
-const LINE_COMMENT: Record<string, string> = { csharp: '//', tsx: '//', ts: '//', sql: '--' };
+const LINE_COMMENT: Record<string, string> = { csharp: '//', tsx: '//', ts: '//', js: '//', sql: '--' };
 
 export function highlight(code: string, lang: string): ReactNode[] {
   const kw = KEYWORDS[lang];

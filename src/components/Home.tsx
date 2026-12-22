@@ -1,4 +1,4 @@
-import { conceptBySlug, concepts, domains, questionIndex, writtenConcepts } from '../content';
+import { conceptBySlug, concepts, domains, questionIndex, readingMinutes, writtenConcepts } from '../content';
 import { t } from '../i18n';
 import { progress, useProgress, type Progress } from '../progress';
 import { href } from '../router';
@@ -29,22 +29,41 @@ export function Home() {
         {t('A roadmap of what fresher software engineering interviews actually test: fundamentals and design first, with C#, ASP.NET Core and React as the setting. Read a short lesson, answer in your own words, then compare with a model answer. No account needed; your progress stays in this browser.')}
       </p>
 
-      <div className="home-cta">
+      <section className="resume" data-tier={resume?.domain.tier}>
         {resume ? (
-          <a className="btn primary big" href={href.concept(resume.slug)}>
-            {fresh ? t('Start with {title}', { title: resume.title }) : t('Continue with {title}', { title: resume.title })} <Icon name="arrow" />
-          </a>
+          <>
+            <h2>{fresh ? t('Start with {title}', { title: resume.title }) : t('Continue with {title}', { title: resume.title })}</h2>
+            <p className="resume-summary">{resume.content?.summary}</p>
+            <ol className="line" aria-hidden>
+              {concepts.filter((c) => c.domain.slug === resume.domain.slug).map((c) => (
+                <li key={c.slug} data-status={p.concepts[c.slug]} data-here={c === resume || undefined}>
+                  {p.concepts[c.slug] === 'done' && <Icon name="check" size={10} />}
+                </li>
+              ))}
+            </ol>
+            <p className="resume-meta">
+              <span>{resume.domain.title}</span>
+              {resume.content && <span><Icon name="clock" size={16} /> {t('~{n} min', { n: readingMinutes(resume.content) })}</span>}
+            </p>
+          </>
         ) : (
           <p className="all-done">
             <Icon name="check" /> {t('Every written concept is done. Keep reviewing.')}
           </p>
         )}
-        {queue.length > 0 && (
-          <a className="btn" href={href.review()}>
-            <Icon name="repeat" /> {queue.length === 1 ? t('Review {n} question', { n: 1 }) : t('Review {n} questions', { n: queue.length })}
-          </a>
-        )}
-      </div>
+        <div className="home-cta">
+          {resume && (
+            <a className="btn primary big" href={href.concept(resume.slug)}>
+              {t('Open the lesson')} <Icon name="arrow" />
+            </a>
+          )}
+          {queue.length > 0 && (
+            <a className="btn big" href={href.review()}>
+              <Icon name="repeat" /> {queue.length === 1 ? t('Review {n} question', { n: 1 }) : t('Review {n} questions', { n: queue.length })}
+            </a>
+          )}
+        </div>
+      </section>
 
       {queue.length > 0 && (
         <section className="home-section">
@@ -84,39 +103,30 @@ export function Home() {
         </ol>
       </section>
 
-      <section className="home-section standing-section">
-        <h2>{t('Where you stand')}</h2>
-        <div className="table-wrap" tabIndex={0}>
-          <table className="standing">
-            <thead>
-              <tr>
-                <th scope="col">{t('Domain')}</th>
-                <th scope="col">{t('Concepts done')}</th>
-                <th scope="col">{t('Questions answered')}</th>
-                <th scope="col">{t('Rated solid')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {domains.map((d) => {
-                const cs = concepts.filter((c) => c.domain.slug === d.slug && c.content);
-                const qs = cs.flatMap((c) => c.content!.questions.map((q) => q.slug));
-                const ans = qs.filter((q) => p.answers[q]);
-                const solid = ans.filter((q) => p.answers[q].rating === 'solid');
-                return (
-                  <tr key={d.slug} data-tier={d.tier}>
-                    <th scope="row">
-                      <span className="tier-dot" aria-hidden />
-                      {d.title}
-                    </th>
-                    <td>{cs.filter((c) => p.concepts[c.slug] === 'done').length} / {cs.length}</td>
-                    <td>{ans.length} / {qs.length}</td>
-                    <td>{solid.length}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+      <section className="home-section">
+        <h2 className="standing-title">{t('Where you stand')}</h2>
+        <ul className="standing">
+          {domains.map((d) => {
+            const cs = concepts.filter((c) => c.domain.slug === d.slug && c.content);
+            const qs = cs.flatMap((c) => c.content!.questions.map((q) => q.slug));
+            const ans = qs.filter((q) => p.answers[q]);
+            const solid = ans.filter((q) => p.answers[q].rating === 'solid');
+            const done = cs.filter((c) => p.concepts[c.slug] === 'done').length;
+            return (
+              <li key={d.slug} data-tier={d.tier}>
+                <h3>{d.title}</h3>
+                <span className="bar" aria-hidden>
+                  <span style={{ width: `${cs.length ? (done / cs.length) * 100 : 0}%` }} />
+                </span>
+                <dl>
+                  <div><dt>{t('Concepts done')}</dt><dd>{done} / {cs.length}</dd></div>
+                  <div><dt>{t('Questions answered')}</dt><dd>{ans.length} / {qs.length}</dd></div>
+                  <div><dt>{t('Rated solid')}</dt><dd>{solid.length}</dd></div>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
         <p className="fine">
           {t('{w} of {n} concepts on the map are written.', { w: writtenConcepts.length, n: concepts.length })}{' '}
           {answered > 0 && (
